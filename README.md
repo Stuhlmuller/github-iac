@@ -38,7 +38,7 @@ restricted to the repository's exact action allowlist, full commit SHA pins,
 read-only default tokens, approval for every external contributor, and one-day
 log retention. Newly published releases are immutable. The organization ruleset
 `public-release-tags` prevents updates or deletion of every tag in both public
-control-plane repositories without bypass actors. The ten releases predating
+control-plane repositories. The n8n GitHub App is the sole bypass actor. The ten releases predating
 this policy have no assets; their tags are protected, but their release notes
 remain mutable because GitHub cannot make existing releases immutable without
 republishing them. Renovate owns update pull requests, so automatic Dependabot
