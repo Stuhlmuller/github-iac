@@ -70,7 +70,7 @@ require_release_ruleset() {
     .name == $name
     and .target == "tag"
     and .enforcement == "active"
-    and (.bypass_actors // []) == []
+    and .bypass_actors == [{actor_id: 5015161, actor_type: "Integration", bypass_mode: "always"}]
     and (.conditions.ref_name.include | sort) == ["~ALL"]
     and (.conditions.ref_name.exclude // []) == []
     and (.conditions.repository_name.include | sort) == ($repositories | sort)
@@ -141,7 +141,7 @@ self_test_release_ruleset() {
       name: $name,
       target: "tag",
       enforcement: "active",
-      bypass_actors: [],
+      bypass_actors: [{actor_id: 5015161, actor_type: "Integration", bypass_mode: "always"}],
       conditions: {
         repository_name: {include: $repositories, exclude: []},
         ref_name: {include: ["~ALL"], exclude: []}
@@ -180,7 +180,7 @@ self_test_release_ruleset() {
   mock_ruleset_list='[{"id":123,"name":"public-release-tags"}]'
   for invalid in \
     "$(jq '.rules += [{type: "creation"}]' <<<"$valid")" \
-    "$(jq '.bypass_actors = [{actor_id: 1}]' <<<"$valid")" \
+    "$(jq '.bypass_actors[0].actor_id = 1' <<<"$valid")" \
     "$(jq '.conditions.repository_name.include = ["homelab"]' <<<"$valid")" \
     "$(jq '.conditions.ref_name.include = ["refs/tags/v*"]' <<<"$valid")" \
     "$(jq '.enforcement = "evaluate"' <<<"$valid")"; do
