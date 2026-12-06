@@ -182,7 +182,7 @@ inputs = {
                   integration_id = 15368
                 },
                 {
-                  context        = "Analyze (python)"
+                  context        = "CodeQL Python"
                   integration_id = 15368
                 },
                 {

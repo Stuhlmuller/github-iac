@@ -395,3 +395,33 @@ Do not run an untargeted organization-wide apply to deliver a homelab ruleset ch
 ## Rollback
 
 Create a forward commit correcting only the incompatible rule while retaining all other protections, the isolated `github_repository_ruleset.existing` state addresses, and the protected workflow. Full code reverts are unsupported because they would require a separate reviewed reverse state migration for all 11 address and ruleset-ID pairs. Never repair live GitHub state manually.
+
+### Homelab Python analysis check migration
+
+Depends on [homelab #2372](https://github.com/Stuhlmuller/homelab/pull/2372)
+and its regression coverage in
+[homelab #2374](https://github.com/Stuhlmuller/homelab/pull/2374).
+The required Python context moves from hosted Code Quality's `Analyze (python)`
+to the repository-owned `CodeQL Python` job, still bound to GitHub Actions
+(integration `15368`). Hosted Code Quality did not emit the old context on the
+observed fork PRs; using its name in another workflow would create duplicate
+check names on repository-owned PRs.
+
+The replacement performs real buildless Python analysis with the
+`security-and-quality` suite. This preserves security, reliability and
+maintainability analysis, without claiming identical hosted Code Quality
+coverage. Hosted Code Quality configuration is unchanged.
+
+Land the homelab workflow first and observe a successful `CodeQL Python` run
+on its resulting `main` commit. Then use the existing protected saved-plan
+workflow for this rules change. Review the plan to ensure the only live change
+is the Python context name, preserving its issuing App and every other rule.
+The existing declared rules include protections beyond the observed live
+ruleset; do not apply an unrelated reconciliation as part of this migration.
+Resolve any such drift in a separate reviewed change before applying this plan.
+No live rule is changed by opening this PR.
+
+After applying, request fresh pull-request runs for Casey's #2368–#2371 using
+the updated base merge tree. Old workflow retries reuse old definitions.
+Verify the new required check on each exact head before merging the AgentBox
+stack; this change does not perform its credential or cluster deployment.
