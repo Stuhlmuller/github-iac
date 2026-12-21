@@ -182,15 +182,7 @@ inputs = {
                   integration_id = 15368
                 },
                 {
-                  context        = "CodeQL Python"
-                  integration_id = 15368
-                },
-                {
-                  context        = "analyze-actions"
-                  integration_id = 15368
-                },
-                {
-                  context        = "Terragrunt Gate"
+                  context        = "Terragrunt Plan"
                   integration_id = 15368
                 }
               ]
